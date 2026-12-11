@@ -389,6 +389,13 @@ h2 {
 .booking-email { font-weight: 700; font-size: 15px; padding: 10px 0; }
 .booking-email:hover { color: var(--dog-bg); text-decoration-thickness: 3px; }
 
+/* Legal */
+.legal { max-width: calc(760px + 2 * var(--gutter)); margin-left: max(0px, calc((100% - var(--container) - 2 * var(--gutter)) / 2)); }
+.legal h2 { margin: 0 0 24px; }
+.legal h2 + h3 { margin-top: 0; }
+.legal h2:not(:first-child) { margin-top: 72px; }
+.legal h3 { font: 400 26px/1.15 var(--font-display); text-transform: uppercase; color: var(--dog-accent); margin: 32px 0 8px; }
+
 /* Footer */
 .site-footer { margin-top: clamp(48px, 6vw, 72px); }
 .footer-inner {
