@@ -444,11 +444,10 @@ h2 {
 @media (max-width: 660px) {
   html { scroll-padding-top: 96px; }
   .site-header { padding-top: 10px; }
-  .nav { flex-wrap: nowrap; gap: 4px; padding: 3px 5px 3px 8px; box-shadow: var(--sh-xs) var(--dog-accent); }
+  .nav { gap: 4px; padding: 3px 5px 3px 8px; box-shadow: var(--sh-xs) var(--dog-accent); }
   .logo { padding: 2px 0; }
   .logo img { width: 40px; height: 40px; }
   .logo .grunge { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
-  .nav-links { flex-wrap: nowrap; }
   .nav-links a { font-size: 14px; padding: 13px 7px; }
   .nav-links .btn-nav { font-size: 14px; margin-left: 4px; padding: 9px 12px; white-space: nowrap; }
 }
@@ -456,9 +455,11 @@ h2 {
   .badge { width: 124px; height: 124px; }
   .badge strong { font-size: 24px; }
 }
-@media (max-width: 360px) {
-  .nav-links a { font-size: 13px; padding: 13px 4px; }
-  .nav-links .btn-nav { font-size: 13px; margin-left: 2px; padding: 9px 9px; }
+@media (max-width: 380px) {
+  .nav { padding-left: 5px; }
+  .logo img { width: 36px; height: 36px; }
+  .nav-links a { font-size: 13px; padding: 13px 2px; }
+  .nav-links .btn-nav { font-size: 13px; margin-left: 2px; padding: 9px 7px; }
 }
 @media (forced-colors: active) {
   .grunge,
