@@ -422,3 +422,30 @@ h2 {
   html { scroll-behavior: auto; }
   .press { transition: none; }
 }
+
+/* Distressed wordmark: the text stays in the markup, the letters are drawn by a mask */
+.grunge {
+  display: inline-block;
+  height: 0.78em;
+  background-color: currentColor;
+  -webkit-mask: center / 100% 100% no-repeat;
+  mask: center / 100% 100% no-repeat;
+  overflow: hidden;
+  text-indent: -200vw;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.grunge-days {
+  aspect-ratio: 1658 / 620;
+  -webkit-mask-image: url("../img/grunge-days-of.png");
+  mask-image: url("../img/grunge-days-of.png");
+}
+.grunge-green {
+  aspect-ratio: 1326 / 648;
+  -webkit-mask-image: url("../img/grunge-green.png");
+  mask-image: url("../img/grunge-green.png");
+}
+.logo .grunge { height: 1.1em; }
+.hero h1 .grunge { display: block; }
+.hero h1 .green { padding: 22px 26px; }
+@media (max-width: 600px) { .hero h1 .green { padding: 14px 16px; } }
