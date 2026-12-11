@@ -449,3 +449,15 @@ h2 {
 .hero h1 .grunge { display: block; }
 .hero h1 .green { padding: 22px 26px; }
 @media (max-width: 600px) { .hero h1 .green { padding: 14px 16px; } }
+@media (forced-colors: active) {
+  .grunge,
+  .hero h1 .grunge {
+    display: inline;
+    height: auto;
+    aspect-ratio: auto;
+    -webkit-mask: none;
+    mask: none;
+    overflow: visible;
+    text-indent: 0;
+  }
+}
