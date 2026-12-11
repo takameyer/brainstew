@@ -1,4 +1,4 @@
-name: Deploy Jekyll site to Pages
+name: Deploy Days of Green to Pages
 
 on:
   push:
@@ -21,28 +21,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '3.4.4'
-          bundler: '2.6.9'
-
-      - name: Install dependencies
-        run: bundle install
-
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v4
 
-      - name: Build site
-        run: bundle exec jekyll build
-        env:
-          JEKYLL_ENV: production
-
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: days-of-green
 
   deploy:
     environment:
