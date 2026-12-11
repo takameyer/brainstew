@@ -410,14 +410,6 @@ h2 {
 .social a { display: inline-block; font-size: 15px; padding: 10px 0; }
 .site-footer p { color: var(--dog-muted); font-size: 14px; }
 
-@media (max-width: 560px) {
-  html { scroll-padding-top: 200px; }
-  .nav { border-radius: 28px; padding: 8px 8px 8px 18px; justify-content: center; }
-  .nav-links a { padding: 12px 9px; }
-  .badge { width: 124px; height: 124px; }
-  .badge strong { font-size: 24px; }
-  .hero h1 .green { padding: 2px 16px 10px; }
-}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .press { transition: none; }
@@ -449,6 +441,25 @@ h2 {
 .hero h1 .grunge { display: block; }
 .hero h1 .green { padding: 22px 26px; }
 @media (max-width: 600px) { .hero h1 .green { padding: 14px 16px; } }
+@media (max-width: 660px) {
+  html { scroll-padding-top: 96px; }
+  .site-header { padding-top: 10px; }
+  .nav { flex-wrap: nowrap; gap: 4px; padding: 3px 5px 3px 8px; box-shadow: var(--sh-xs) var(--dog-accent); }
+  .logo { padding: 2px 0; }
+  .logo img { width: 40px; height: 40px; }
+  .logo .grunge { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+  .nav-links { flex-wrap: nowrap; }
+  .nav-links a { font-size: 14px; padding: 13px 7px; }
+  .nav-links .btn-nav { font-size: 14px; margin-left: 4px; padding: 9px 12px; white-space: nowrap; }
+}
+@media (max-width: 560px) {
+  .badge { width: 124px; height: 124px; }
+  .badge strong { font-size: 24px; }
+}
+@media (max-width: 360px) {
+  .nav-links a { font-size: 13px; padding: 13px 4px; }
+  .nav-links .btn-nav { font-size: 13px; margin-left: 2px; padding: 9px 9px; }
+}
 @media (forced-colors: active) {
   .grunge,
   .hero h1 .grunge {
