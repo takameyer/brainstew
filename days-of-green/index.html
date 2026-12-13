@@ -139,8 +139,8 @@ home: true
     <script>
       // The page is rebuilt nightly; this drops gigs that have passed since the last build.
       (function () {
-        var now = new Date();
-        var today = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+        // Today's date in Germany as YYYY-MM-DD, whatever the visitor's time zone.
+        var today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
         var list = document.querySelector('[data-gigs]');
         var badge = document.querySelector('[data-gig-badge]');
         list.querySelectorAll('li[data-date]').forEach(function (gig) {
