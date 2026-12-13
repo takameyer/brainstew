@@ -1,0 +1,14 @@
+# Booking address. While it is empty, the booking button leads to the
+# contact details on the Impressum page.
+booking_email: ""
+
+# Footer links. A link with an empty url is not shown.
+social:
+  - label: "instagram"
+    url: ""
+  - label: "tiktok"
+    url: ""
+  - label: "youtube"
+    url: ""
+  - label: "facebook"
+    url: ""

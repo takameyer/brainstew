@@ -1,0 +1,8 @@
+# Videos. One block per YouTube video, shown in this order.
+# While this list is empty, the video section and its menu link are hidden.
+#
+# Copy this block, remove the "# " at the start of each line, and fill it in:
+#
+# - url: "https://www.youtube.com/watch?v=XXXXXXXXXXX"
+#   title: "Basket Case (live)"
+#   poster: "video-1.jpg"     # optional: still image from the img folder

@@ -1,56 +1,48 @@
-<!DOCTYPE html>
-<html lang="de">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Days of Green · Green Day Tribute Band</title>
-  <meta name="description" content="Days of Green ist eine Green Day Tribute Band. Green Day live, von Dookie bis heute.">
-  <meta name="theme-color" content="#0B0B0B">
-  <link rel="icon" type="image/svg+xml" href="img/emblem.svg">
-  <link rel="stylesheet" href="css/styles.css?v=14">
-</head>
-<body id="top">
-
-  <header class="site-header">
-    <div class="container">
-      <nav class="nav" aria-label="Hauptnavigation">
-        <a class="logo" href="#top"><img src="img/emblem.svg" alt="" width="44" height="44"><span class="logo-text">Days of <span class="accent">Green</span></span></a>
-        <div class="nav-links">
-          <a href="#shows">gigs</a>
-          <a href="#songs">songs</a>
-          <a href="#watch">video</a>
-          <a class="btn-nav press" href="#booking">booking</a>
-        </div>
-      </nav>
-    </div>
-  </header>
-
-  <main>
+---
+layout: default
+home: true
+---
+{%- assign t = site.data.text -%}
+{%- assign months = "Jan,Feb,Mär,Apr,Mai,Jun,Jul,Aug,Sep,Okt,Nov,Dez" | split: "," -%}
+{%- assign today = site.time | date: "%Y-%m-%d" -%}
+{%- assign upcoming = "" | split: "" -%}
+{%- if site.data.gigs and site.data.gigs.size > 0 -%}
+  {%- assign sorted = site.data.gigs | sort: "date" -%}
+  {%- for g in sorted -%}
+    {%- assign d = g.date | date: "%Y-%m-%d" -%}
+    {%- if d >= today -%}{%- assign upcoming = upcoming | push: g -%}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- assign next = upcoming | first -%}
+{%- assign email = site.data.contact.booking_email | default: "" | strip -%}
+{%- if email != "" -%}{%- assign book_href = "mailto:" | append: email -%}{%- else -%}{%- assign book_href = "impressum.html" -%}{%- endif %}
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-text">
-          <p class="tag">Green Day Tribute Band</p>
+          <p class="tag">{{ t.hero.tag | escape }}</p>
           <h1><span>Days of</span> <span class="green">Green</span></h1>
-          <p class="lead">Green Day live, von Dookie bis heute. Vier Leute, kein Playback, ordentlich Krach.</p>
+          <p class="lead">{{ t.hero.lead | escape }}</p>
           <div class="btn-row">
-            <a class="btn btn-primary press" href="#shows">Zu den Gigs</a>
-            <a class="btn btn-secondary press" href="#booking">Band buchen</a>
+            <a class="btn btn-primary press" href="#shows">{{ t.hero.button_gigs | escape }}</a>
+            <a class="btn btn-secondary press" href="#booking">{{ t.hero.button_booking | escape }}</a>
           </div>
         </div>
 
         <div class="collage">
           <div class="photo photo-live halftone">
-            <img src="img/live-duo.jpg" alt="Zwei Gitarristen von Days of Green live auf der Bühne" width="800" height="800">
+            <img src="img/{{ site.data.photos.large.file | uri_escape }}" alt="{{ site.data.photos.large.alt | escape }}">
           </div>
           <div class="photo photo-crowd halftone">
-            <img src="img/live-2.jpg" alt="Gitarrist von Days of Green mit schwarzer Gitarre auf der Bühne" width="800" height="733">
+            <img src="img/{{ site.data.photos.small.file | uri_escape }}" alt="{{ site.data.photos.small.alt | escape }}">
           </div>
-          <span class="sticker-outline">Lauter!</span>
+          <span class="sticker-outline">{{ t.hero.sticker | escape }}</span>
+          {%- if next %}
           <p class="badge">
-            <small>Nächster Gig</small>
-            <strong>[Datum]</strong>
-            <small>[Ort]</small>
+            <small>{{ t.hero.badge_label | escape }}</small>
+            <strong>{{ next.date | date: "%d.%m." }}</strong>
+            <small>{{ next.city | escape }}</small>
           </p>
+          {%- endif %}
         </div>
       </div>
     </section>
@@ -58,104 +50,89 @@
     <section id="shows">
       <div class="container">
         <div class="section-head">
-          <h2>Hier spielen wir</h2>
-          <a href="#shows">alle Termine &rarr;</a>
+          <h2>{{ t.gigs.heading | escape }}</h2>
         </div>
+        {%- if next %}
         <ul class="shows-grid">
+          {%- for g in upcoming %}
+          {%- assign m = g.date | date: "%-m" | minus: 1 %}
           <li class="show">
-            <div class="stub"><span class="day">[TT]</span><span class="month">[Mon]</span></div>
+            <div class="stub"><span class="day">{{ g.date | date: "%d" }}</span><span class="month">{{ months[m] }} {{ g.date | date: "%Y" }}</span></div>
             <div class="show-body">
-              <h3>[Location]</h3>
-              <p class="meta">[ORT] · Einlass [ZEIT]</p>
-              <a class="btn-small" href="#">Tickets</a>
+              <h3>{{ g.venue | escape }}</h3>
+              <p class="meta">{{ g.city | escape }}{% if g.doors %} · {{ t.gigs.doors_label | escape }} {{ g.doors | escape }}{% endif %}</p>
+              {%- if g.tickets %}
+              <a class="btn-small" href="{{ g.tickets | escape }}" rel="noopener">{{ t.gigs.tickets_label | escape }}</a>
+              {%- endif %}
             </div>
           </li>
-          <li class="show">
-            <div class="stub"><span class="day">[TT]</span><span class="month">[Mon]</span></div>
-            <div class="show-body">
-              <h3>[Location]</h3>
-              <p class="meta">[ORT] · Einlass [ZEIT]</p>
-              <a class="btn-small" href="#">Tickets</a>
-            </div>
-          </li>
-          <li class="show">
-            <div class="stub"><span class="day">[TT]</span><span class="month">[Mon]</span></div>
-            <div class="show-body">
-              <h3>[Location]</h3>
-              <p class="meta">[ORT] · Einlass [ZEIT]</p>
-              <a class="btn-small" href="#">Tickets</a>
-            </div>
-          </li>
+          {%- endfor %}
         </ul>
+        {%- else %}
+        <div class="no-shows">
+          <h3>{{ t.gigs.empty_heading | escape }}</h3>
+          <p>{{ t.gigs.empty_text | escape }}</p>
+          <a class="btn btn-primary press" href="#booking">{{ t.gigs.empty_button | escape }}</a>
+        </div>
+        {%- endif %}
       </div>
     </section>
 
     <section id="songs">
       <div class="container songs-inner">
         <div class="songs-text">
-          <h2><span>Aus dem</span> <span class="accent">Set.</span></h2>
-          <p>Ein paar Kostproben. Der Rest passt nicht auf die Seite.</p>
+          <h2><span>{{ t.songs.heading_line_1 | escape }}</span> <span class="accent">{{ t.songs.heading_line_2 | escape }}</span></h2>
+          <p>{{ t.songs.text | escape }}</p>
         </div>
         <ul class="chips">
-          <li>Basket Case</li>
-          <li>Longview</li>
-          <li>Holiday</li>
-          <li>When I Come Around</li>
-          <li>Welcome to Paradise</li>
-          <li>Brain Stew</li>
-          <li>Minority</li>
-          <li>Boulevard of Broken Dreams</li>
-          <li>American Idiot</li>
-          <li>Know Your Enemy</li>
-          <li>Good Riddance</li>
-          <li>… und viele mehr</li>
+          {%- for song in site.data.songs %}
+          <li>{{ song | escape }}</li>
+          {%- endfor %}
         </ul>
       </div>
     </section>
-
+{% if site.data.videos and site.data.videos.size > 0 %}
     <section id="watch">
       <div class="container">
-        <h2>Erst gucken, dann kommen</h2>
-        <div class="video-frame halftone">
-          <span class="sticker">live aufgenommen</span>
-          <button class="play press" type="button" aria-label="Video abspielen" disabled>
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
-          </button>
-          <span class="placeholder">[Live-Video · bester Clip mit der ganzen Band]</span>
-        </div>
+        <h2>{{ t.videos.heading | escape }}</h2>
+        <ul class="video-grid">
+          {%- for v in site.data.videos %}
+          {%- assign vid = v.url | split: "v=" | last | split: "&" | first | split: "/" | last | split: "?" | first %}
+          <li>
+            <div class="video-frame halftone">
+              {%- if forloop.first %}
+              <span class="sticker">{{ t.videos.sticker | escape }}</span>
+              {%- endif %}
+              {%- if v.poster %}
+              <img class="poster" src="img/{{ v.poster | uri_escape }}" alt="">
+              {%- endif %}
+              <a class="play press" href="https://www.youtube.com/watch?v={{ vid | url_encode }}" data-yt="{{ vid | escape }}" data-title="{{ v.title | escape }}" rel="noopener" aria-label="{{ t.videos.play_label | escape }}{% if v.title %}: {{ v.title | escape }}{% endif %}">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+              </a>
+              {%- if v.title %}
+              <span class="placeholder">{{ v.title | escape }}</span>
+              {%- endif %}
+            </div>
+          </li>
+          {%- endfor %}
+        </ul>
+        <p class="video-note">{{ t.videos.privacy_note | escape }}</p>
       </div>
     </section>
-
+{% endif %}
     <section id="booking" class="booking">
       <div class="container">
         <div class="booking-card">
           <div class="booking-text">
-            <h2>Holt uns auf eure Bühne</h2>
-            <p>Club, Kneipe, Stadtfest oder der 40. vom Schwager: Sagt uns wann und wo, wir bringen die Verstärker mit.</p>
+            <h2>{{ t.booking.heading | escape }}</h2>
+            <p>{{ t.booking.text | escape }}</p>
           </div>
           <div class="booking-action">
-            <a class="btn btn-book press" href="#booking">Jetzt anfragen</a>
-            <a class="booking-email" href="#booking">[BOOKING-E-MAIL]</a>
+            <a class="btn btn-book press" href="{{ book_href | escape }}">{{ t.booking.button | escape }}</a>
+            {%- if email != "" %}
+            <a class="booking-email" href="{{ book_href | escape }}">{{ email | escape }}</a>
+            {%- endif %}
           </div>
         </div>
       </div>
     </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-inner">
-        <ul class="social">
-          <li><a href="#">instagram</a></li>
-          <li><a href="#">tiktok</a></li>
-          <li><a href="#">youtube</a></li>
-          <li><a href="#">facebook</a></li>
-          <li><a href="impressum.html">impressum</a></li>
-        </ul>
-        <p>&copy; 2026 Days of Green · Tribute-Band, nicht mit Green Day verbunden</p>
-      </div>
-    </div>
-  </footer>
-
-</body>
-</html>

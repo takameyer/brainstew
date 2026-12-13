@@ -1,0 +1,10 @@
+# The two photos in the hero. Put the image files into the img folder and
+# write their file names here. "alt" describes the photo for screen readers.
+
+large:
+  file: "live-duo.jpg"
+  alt: "Zwei Gitarristen von Days of Green live auf der Bühne"
+
+small:
+  file: "live-2.jpg"
+  alt: "Gitarrist von Days of Green mit schwarzer Gitarre auf der Bühne"

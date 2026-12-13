@@ -264,7 +264,15 @@ h2 {
   gap: 12px 24px;
   margin-bottom: 36px;
 }
-.section-head a { font-size: 15px; padding: 12px 0; }
+.no-shows {
+  background: var(--dog-surface);
+  border: var(--border);
+  border-radius: var(--r-card);
+  box-shadow: var(--sh-md) var(--dog-accent);
+  padding: clamp(24px, 4vw, 40px);
+}
+.no-shows h3 { font: 400 clamp(30px, 4vw, 44px)/1.1 var(--font-display); text-transform: uppercase; }
+.no-shows p { margin: 10px 0 24px; }
 .shows-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
@@ -334,17 +342,22 @@ h2 {
 .chips li:nth-child(5n)   { transform: rotate(-4deg); }
 
 /* Video */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr));
+  gap: 44px 40px;
+  list-style: none; margin: 36px 0 0; padding: 0;
+}
 .video-frame {
   position: relative;
   aspect-ratio: 16 / 9;
   display: grid; place-items: center;
-  margin-top: 36px;
   border-radius: var(--r-media);
   background-size: 10px 10px, auto;
   box-shadow: var(--sh-2xl) var(--dog-accent);
 }
 .video-frame .sticker {
-  position: absolute; top: -18px; right: 36px;
+  position: absolute; top: -18px; right: 36px; z-index: 1;
   background: var(--dog-ink); color: var(--dog-bg);
   font-weight: 700; font-size: 13px; letter-spacing: 0.08em;
   border-radius: var(--r-pill);
@@ -363,7 +376,16 @@ h2 {
 }
 .play:hover { background: var(--dog-link-hover); }
 .play:active { box-shadow: 2px 2px 0 var(--dog-ink); }
-.play[disabled] { cursor: default; }
+.video-frame .poster, .video-frame iframe {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  border: 0;
+  border-radius: calc(var(--r-media) - 3px);
+}
+.video-frame .poster { object-fit: cover; }
+.video-frame .play { position: relative; }
+.video-frame .placeholder { color: var(--dog-ink); }
+.video-note { color: var(--dog-muted); font-size: 14px; margin-top: 28px; }
 
 /* Booking */
 .booking-card {
