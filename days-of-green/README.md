@@ -13,7 +13,7 @@ once a night.
 | Any wording on the homepage | `_data/text.yml` |
 | Song chips | `_data/songs.yml` |
 | Hero photos | `_data/photos.yml`, image files in `img/` |
-| Booking e-mail, social links | `_data/contact.yml` |
+| Booking form address, social links | `_data/contact.yml` |
 | Impressum and Datenschutz | `impressum.html` |
 
 Each file starts with a comment that explains its format.

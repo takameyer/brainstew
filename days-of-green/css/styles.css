@@ -410,6 +410,21 @@ h2 {
 }
 .btn-book:hover { color: var(--dog-accent); }
 .btn-book:active { box-shadow: 2px 2px 0 var(--dog-ink); }
+.booking-form { flex: 1 1 360px; min-width: 0; max-width: 520px; display: flex; flex-direction: column; align-items: flex-start; }
+.booking-form label { font-weight: 700; font-size: 15px; margin: 16px 0 6px; }
+.booking-form label:first-child { margin-top: 0; }
+.booking-form input, .booking-form textarea {
+  width: 100%; min-height: 48px;
+  background: var(--dog-ink); color: var(--dog-bg);
+  font: 400 16px/1.5 var(--font-text);
+  border: 3px solid var(--dog-bg);
+  border-radius: var(--r-sm);
+  padding: 10px 14px;
+}
+.booking-form textarea { resize: vertical; }
+.booking-form .btn-book { margin-top: 24px; cursor: pointer; }
+.form-note { font-size: 13px; margin-top: 20px; }
+.form-note a:hover { color: var(--dog-bg); text-decoration-thickness: 3px; }
 .booking-email { font-weight: 700; font-size: 15px; padding: 10px 0; }
 .booking-email:hover { color: var(--dog-bg); text-decoration-thickness: 3px; }
 

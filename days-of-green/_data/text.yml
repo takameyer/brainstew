@@ -46,6 +46,12 @@ booking:
   heading: "Holt uns auf eure Bühne"
   text: "Club, Kneipe, Stadtfest oder der 40. vom Schwager: Sagt uns wann und wo, wir bringen die Verstärker mit."
   button: "Jetzt anfragen"
+  # Labels of the booking form
+  form_name: "Name"
+  form_email: "E-Mail"
+  form_message: "Nachricht"
+  form_privacy: "Das Formular wird über FormSubmit verschickt."
+  form_privacy_link: "Mehr im Datenschutz"
 
 footer:
   disclaimer: "Tribute-Band, nicht mit Green Day verbunden"
