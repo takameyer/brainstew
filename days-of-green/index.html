@@ -37,10 +37,10 @@ home: true
           </div>
           <span class="sticker-outline">{{ t.hero.sticker | escape }}</span>
           {%- if next %}
-          <p class="badge">
+          <p class="badge" data-gig-badge>
             <small>{{ t.hero.badge_label | escape }}</small>
-            <strong>{{ next.date | date: "%d.%m." }}</strong>
-            <small>{{ next.city | escape }}</small>
+            <strong data-gig-badge-date>{{ next.date | date: "%d.%m." }}</strong>
+            <small data-gig-badge-city>{{ next.city | escape }}</small>
           </p>
           {%- endif %}
         </div>
@@ -53,10 +53,10 @@ home: true
           <h2>{{ t.gigs.heading | escape }}</h2>
         </div>
         {%- if next %}
-        <ul class="shows-grid">
+        <ul class="shows-grid" data-gigs>
           {%- for g in upcoming %}
           {%- assign m = g.date | date: "%-m" | minus: 1 %}
-          <li class="show">
+          <li class="show" data-date="{{ g.date | date: "%Y-%m-%d" }}" data-short="{{ g.date | date: "%d.%m." }}" data-city="{{ g.city | escape }}">
             <div class="stub"><span class="day">{{ g.date | date: "%d" }}</span><span class="month">{{ months[m] }} {{ g.date | date: "%Y" }}</span></div>
             <div class="show-body">
               <h3>{{ g.venue | escape }}</h3>
@@ -68,13 +68,12 @@ home: true
           </li>
           {%- endfor %}
         </ul>
-        {%- else %}
-        <div class="no-shows">
+        {%- endif %}
+        <div class="no-shows" data-no-gigs{% if next %} hidden{% endif %}>
           <h3>{{ t.gigs.empty_heading | escape }}</h3>
           <p>{{ t.gigs.empty_text | escape }}</p>
           <a class="btn btn-primary press" href="#booking">{{ t.gigs.empty_button | escape }}</a>
         </div>
-        {%- endif %}
       </div>
     </section>
 
@@ -136,3 +135,26 @@ home: true
         </div>
       </div>
     </section>
+{% if next %}
+    <script>
+      // The page is rebuilt nightly; this drops gigs that have passed since the last build.
+      (function () {
+        var now = new Date();
+        var today = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+        var list = document.querySelector('[data-gigs]');
+        var badge = document.querySelector('[data-gig-badge]');
+        list.querySelectorAll('li[data-date]').forEach(function (gig) {
+          if (gig.getAttribute('data-date') < today) gig.remove();
+        });
+        var next = list.querySelector('li[data-date]');
+        if (next) {
+          badge.querySelector('[data-gig-badge-date]').textContent = next.getAttribute('data-short');
+          badge.querySelector('[data-gig-badge-city]').textContent = next.getAttribute('data-city');
+        } else {
+          list.remove();
+          badge.remove();
+          document.querySelector('[data-no-gigs]').hidden = false;
+        }
+      })();
+    </script>
+{% endif %}

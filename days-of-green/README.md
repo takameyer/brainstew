@@ -20,7 +20,9 @@ Each file starts with a comment that explains its format.
 
 ## Behaviour
 
-- Gigs are sorted by date. A gig is removed the day after it took place.
+- Gigs are sorted by date. A gig is removed the day after it took place: the
+  nightly rebuild drops it, and the page itself hides gigs that have passed
+  since the last build.
 - With no upcoming gig, the gigs section shows the "no gigs" text and the
   round "next gig" badge in the hero is hidden.
 - With no videos, the video section and its menu link are hidden.
