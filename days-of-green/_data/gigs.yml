@@ -1,0 +1,11 @@
+# Gigs. One block per gig, in any order; the page sorts them by date.
+# A gig disappears from the page the day after it took place.
+# While this list is empty, the page shows the "no gigs" text from text.yml.
+#
+# Copy this block, remove the "# " at the start of each line, and fill it in:
+#
+# - date: 2027-03-14          # year-month-day
+#   venue: "Name der Location"
+#   city: "Stadt"
+#   doors: "19:00"            # optional: leave the line out if unknown
+#   tickets: "https://..."    # optional: leave the line out for no ticket button

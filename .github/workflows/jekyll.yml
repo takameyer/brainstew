@@ -1,8 +1,11 @@
-name: Deploy Jekyll site to Pages
+name: Deploy Days of Green to Pages
 
 on:
   push:
     branches: ["main"]
+  # Rebuild every night so past gigs drop off the page.
+  schedule:
+    - cron: "15 2 * * *"
   workflow_dispatch:
 
 permissions:
@@ -21,20 +24,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '3.4.4'
-          bundler: '2.6.9'
-
-      - name: Install dependencies
-        run: bundle install
-
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v4
 
-      - name: Build site
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+          working-directory: days-of-green
+
+      - name: Build with Jekyll
+        working-directory: days-of-green
         run: bundle exec jekyll build
         env:
           JEKYLL_ENV: production
@@ -42,7 +44,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: days-of-green/_site
 
   deploy:
     environment:

@@ -1,0 +1,19 @@
+# Booking form. Messages are delivered to this address by formsubmit.co
+# (same setup as the old Brain Stew page). Leave it empty to show a plain
+# button instead of the form.
+form_email: "andrew.meyer@hey.com"
+
+# Only used without the form: the button then opens an e-mail to this
+# address, or leads to the Impressum page while it is empty.
+booking_email: ""
+
+# Footer links. A link with an empty url is not shown.
+social:
+  - label: "instagram"
+    url: ""
+  - label: "tiktok"
+    url: ""
+  - label: "youtube"
+    url: ""
+  - label: "facebook"
+    url: ""

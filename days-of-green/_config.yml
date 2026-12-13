@@ -1,0 +1,9 @@
+# Build settings for the Days of Green site. Content lives in _data/.
+url: "https://daysofgreen.de"
+baseurl: ""
+timezone: Europe/Berlin
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

@@ -1,0 +1,59 @@
+# All wording on the homepage. Change the text after the colon.
+# Keep the quotes; inside a text, write a quote mark as \".
+
+meta:
+  title: "Days of Green · Green Day Tribute Band"
+  description: "Days of Green ist eine Green Day Tribute Band. Green Day live, von Dookie bis heute."
+
+# Keep these short, or the phone header wraps onto two rows.
+nav:
+  gigs: "gigs"
+  songs: "songs"
+  videos: "video"
+  booking: "booking"
+
+hero:
+  tag: "Green Day Tribute Band"
+  lead: "Green Day live, von Dookie bis heute. Vier Leute, kein Playback, ordentlich Krach."
+  button_gigs: "Zu den Gigs"
+  button_booking: "Band buchen"
+  sticker: "Lauter!"
+  # Label in the round badge. The badge shows the next gig from gigs.yml
+  # and disappears while there is none.
+  badge_label: "Nächster Gig"
+
+gigs:
+  heading: "Hier spielen wir"
+  doors_label: "Einlass"
+  tickets_label: "Tickets"
+  # Shown while gigs.yml has no upcoming gig.
+  empty_heading: "Gerade nichts im Kalender"
+  empty_text: "Das lässt sich ändern: Holt uns in euren Laden."
+  empty_button: "Band buchen"
+
+songs:
+  heading_line_1: "Aus dem"
+  heading_line_2: "Set."
+  text: "Ein paar Kostproben. Der Rest passt nicht auf die Seite."
+
+videos:
+  heading: "Erst gucken, dann kommen"
+  sticker: "live aufgenommen"
+  play_label: "Video abspielen"
+  privacy_note: "Die Videos laden erst nach einem Klick. Dann werden Daten an YouTube übertragen."
+
+booking:
+  heading: "Holt uns auf eure Bühne"
+  text: "Club, Kneipe, Stadtfest oder der 40. vom Schwager: Sagt uns wann und wo, wir bringen die Verstärker mit."
+  button: "Jetzt anfragen"
+  # Labels of the booking form
+  form_name: "Name"
+  form_email: "E-Mail"
+  form_message: "Nachricht"
+  form_privacy: "Das Formular wird über FormSubmit verschickt."
+  form_privacy_link: "Mehr im Datenschutz"
+
+footer:
+  disclaimer: "Tribute-Band, nicht mit Green Day verbunden"
+  impressum: "impressum"
+  back_home: "zurück zur Startseite"

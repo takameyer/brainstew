@@ -1,0 +1,79 @@
+{%- assign t = site.data.text -%}
+{%- if page.home -%}{%- assign home = "" -%}{%- else -%}{%- assign home = "./" -%}{%- endif -%}
+{%- assign has_videos = false -%}
+{%- if site.data.videos and site.data.videos.size > 0 -%}{%- assign has_videos = true -%}{%- endif -%}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }}{% else %}{{ t.meta.title | escape }}{% endif %}</title>
+  {%- if page.home %}
+  <meta name="description" content="{{ t.meta.description | escape }}">
+  {%- else %}
+  <meta name="robots" content="noindex">
+  {%- endif %}
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" type="image/svg+xml" href="img/emblem.svg">
+  <link rel="stylesheet" href="css/styles.css?v={{ site.time | date: '%s' }}">
+</head>
+<body id="top">
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a class="logo" href="{% if page.home %}#top{% else %}./{% endif %}"><img src="img/emblem.svg" alt="" width="44" height="44"><span class="logo-text">Days of <span class="accent">Green</span></span></a>
+        <div class="nav-links">
+          <a href="{{ home }}#shows">{{ t.nav.gigs | escape }}</a>
+          <a href="{{ home }}#songs">{{ t.nav.songs | escape }}</a>
+          {%- if has_videos %}
+          <a href="{{ home }}#watch">{{ t.nav.videos | escape }}</a>
+          {%- endif %}
+          <a class="btn-nav press" href="{{ home }}#booking">{{ t.nav.booking | escape }}</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+{{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <ul class="social">
+          {%- if page.home %}
+          {%- for s in site.data.contact.social %}{% if s.url and s.url != "" %}
+          <li><a href="{{ s.url | escape }}" rel="noopener">{{ s.label | escape }}</a></li>
+          {%- endif %}{% endfor %}
+          <li><a href="impressum.html">{{ t.footer.impressum | escape }}</a></li>
+          {%- else %}
+          <li><a href="./">&larr; {{ t.footer.back_home | escape }}</a></li>
+          {%- endif %}
+        </ul>
+        <p>&copy; {{ site.time | date: "%Y" }} Days of Green · {{ t.footer.disclaimer | escape }}</p>
+      </div>
+    </div>
+  </footer>
+{% if page.home and has_videos %}
+  <script>
+    document.querySelectorAll('a.play[data-yt]').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        var id = link.getAttribute('data-yt');
+        if (!/^[\w-]{6,20}$/.test(id)) return;
+        event.preventDefault();
+        var frame = document.createElement('iframe');
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+        frame.title = link.getAttribute('data-title') || 'Video';
+        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        frame.allowFullscreen = true;
+        var box = link.closest('.video-frame');
+        box.querySelectorAll('.play, .placeholder, .poster').forEach(function (el) { el.remove(); });
+        box.appendChild(frame);
+      });
+    });
+  </script>
+{% endif %}
+</body>
+</html>

@@ -1,0 +1,175 @@
+---
+layout: default
+home: true
+---
+{%- assign t = site.data.text -%}
+{%- assign months = "Jan,Feb,Mär,Apr,Mai,Jun,Jul,Aug,Sep,Okt,Nov,Dez" | split: "," -%}
+{%- assign today = site.time | date: "%Y-%m-%d" -%}
+{%- assign upcoming = "" | split: "" -%}
+{%- if site.data.gigs and site.data.gigs.size > 0 -%}
+  {%- assign sorted = site.data.gigs | sort: "date" -%}
+  {%- for g in sorted -%}
+    {%- assign d = g.date | date: "%Y-%m-%d" -%}
+    {%- if d >= today -%}{%- assign upcoming = upcoming | push: g -%}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- assign next = upcoming | first -%}
+{%- assign email = site.data.contact.booking_email | default: "" | strip -%}
+{%- assign form_email = site.data.contact.form_email | default: "" | strip -%}
+{%- if email != "" -%}{%- assign book_href = "mailto:" | append: email -%}{%- else -%}{%- assign book_href = "impressum.html" -%}{%- endif %}
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="tag">{{ t.hero.tag | escape }}</p>
+          <h1><span>Days of</span> <span class="green">Green</span></h1>
+          <p class="lead">{{ t.hero.lead | escape }}</p>
+          <div class="btn-row">
+            <a class="btn btn-primary press" href="#shows">{{ t.hero.button_gigs | escape }}</a>
+            <a class="btn btn-secondary press" href="#booking">{{ t.hero.button_booking | escape }}</a>
+          </div>
+        </div>
+
+        <div class="collage">
+          <div class="photo photo-live halftone">
+            <img src="img/{{ site.data.photos.large.file | uri_escape }}" alt="{{ site.data.photos.large.alt | escape }}">
+          </div>
+          <div class="photo photo-crowd halftone">
+            <img src="img/{{ site.data.photos.small.file | uri_escape }}" alt="{{ site.data.photos.small.alt | escape }}">
+          </div>
+          <span class="sticker-outline">{{ t.hero.sticker | escape }}</span>
+          {%- if next %}
+          <p class="badge" data-gig-badge>
+            <small>{{ t.hero.badge_label | escape }}</small>
+            <strong data-gig-badge-date>{{ next.date | date: "%d.%m." }}</strong>
+            <small data-gig-badge-city>{{ next.city | escape }}</small>
+          </p>
+          {%- endif %}
+        </div>
+      </div>
+    </section>
+
+    <section id="shows">
+      <div class="container">
+        <div class="section-head">
+          <h2>{{ t.gigs.heading | escape }}</h2>
+        </div>
+        {%- if next %}
+        <ul class="shows-grid" data-gigs>
+          {%- for g in upcoming %}
+          {%- assign m = g.date | date: "%-m" | minus: 1 %}
+          <li class="show" data-date="{{ g.date | date: "%Y-%m-%d" }}" data-short="{{ g.date | date: "%d.%m." }}" data-city="{{ g.city | escape }}">
+            <div class="stub"><span class="day">{{ g.date | date: "%d" }}</span><span class="month">{{ months[m] }} {{ g.date | date: "%Y" }}</span></div>
+            <div class="show-body">
+              <h3>{{ g.venue | escape }}</h3>
+              <p class="meta">{{ g.city | escape }}{% if g.doors %} · {{ t.gigs.doors_label | escape }} {{ g.doors | escape }}{% endif %}</p>
+              {%- if g.tickets %}
+              <a class="btn-small" href="{{ g.tickets | escape }}" rel="noopener">{{ t.gigs.tickets_label | escape }}</a>
+              {%- endif %}
+            </div>
+          </li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+        <div class="no-shows" data-no-gigs{% if next %} hidden{% endif %}>
+          <h3>{{ t.gigs.empty_heading | escape }}</h3>
+          <p>{{ t.gigs.empty_text | escape }}</p>
+          <a class="btn btn-primary press" href="#booking">{{ t.gigs.empty_button | escape }}</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="songs">
+      <div class="container songs-inner">
+        <div class="songs-text">
+          <h2><span>{{ t.songs.heading_line_1 | escape }}</span> <span class="accent">{{ t.songs.heading_line_2 | escape }}</span></h2>
+          <p>{{ t.songs.text | escape }}</p>
+        </div>
+        <ul class="chips">
+          {%- for song in site.data.songs %}
+          <li>{{ song | escape }}</li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </section>
+{% if site.data.videos and site.data.videos.size > 0 %}
+    <section id="watch">
+      <div class="container">
+        <h2>{{ t.videos.heading | escape }}</h2>
+        <ul class="video-grid">
+          {%- for v in site.data.videos %}
+          {%- assign vid = v.url | split: "v=" | last | split: "&" | first | split: "/" | last | split: "?" | first %}
+          <li>
+            <div class="video-frame halftone">
+              {%- if forloop.first %}
+              <span class="sticker">{{ t.videos.sticker | escape }}</span>
+              {%- endif %}
+              {%- if v.poster %}
+              <img class="poster" src="img/{{ v.poster | uri_escape }}" alt="">
+              {%- endif %}
+              <a class="play press" href="https://www.youtube.com/watch?v={{ vid | url_encode }}" data-yt="{{ vid | escape }}" data-title="{{ v.title | escape }}" rel="noopener" aria-label="{{ t.videos.play_label | escape }}{% if v.title %}: {{ v.title | escape }}{% endif %}">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+              </a>
+              {%- if v.title %}
+              <span class="placeholder">{{ v.title | escape }}</span>
+              {%- endif %}
+            </div>
+          </li>
+          {%- endfor %}
+        </ul>
+        <p class="video-note">{{ t.videos.privacy_note | escape }}</p>
+      </div>
+    </section>
+{% endif %}
+    <section id="booking" class="booking">
+      <div class="container">
+        <div class="booking-card">
+          <div class="booking-text">
+            <h2>{{ t.booking.heading | escape }}</h2>
+            <p>{{ t.booking.text | escape }}</p>
+          </div>
+          {%- if form_email != "" %}
+          <form class="booking-form" action="https://formsubmit.co/{{ form_email | escape }}" method="POST">
+            <label for="booking-name">{{ t.booking.form_name | escape }}</label>
+            <input type="text" id="booking-name" name="name" autocomplete="name" required>
+            <label for="booking-email">{{ t.booking.form_email | escape }}</label>
+            <input type="email" id="booking-email" name="email" autocomplete="email" required>
+            <label for="booking-message">{{ t.booking.form_message | escape }}</label>
+            <textarea id="booking-message" name="message" rows="5" required></textarea>
+            <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+            <button class="btn btn-book press" type="submit">{{ t.booking.button | escape }}</button>
+            <p class="form-note">{{ t.booking.form_privacy | escape }} <a href="impressum.html#datenschutz">{{ t.booking.form_privacy_link | escape }}</a></p>
+          </form>
+          {%- else %}
+          <div class="booking-action">
+            <a class="btn btn-book press" href="{{ book_href | escape }}">{{ t.booking.button | escape }}</a>
+            {%- if email != "" %}
+            <a class="booking-email" href="{{ book_href | escape }}">{{ email | escape }}</a>
+            {%- endif %}
+          </div>
+          {%- endif %}
+        </div>
+      </div>
+    </section>
+{% if next %}
+    <script>
+      // The page is rebuilt nightly; this drops gigs that have passed since the last build.
+      (function () {
+        // Today's date in Germany as YYYY-MM-DD, whatever the visitor's time zone.
+        var today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
+        var list = document.querySelector('[data-gigs]');
+        var badge = document.querySelector('[data-gig-badge]');
+        list.querySelectorAll('li[data-date]').forEach(function (gig) {
+          if (gig.getAttribute('data-date') < today) gig.remove();
+        });
+        var next = list.querySelector('li[data-date]');
+        if (next) {
+          badge.querySelector('[data-gig-badge-date]').textContent = next.getAttribute('data-short');
+          badge.querySelector('[data-gig-badge-city]').textContent = next.getAttribute('data-city');
+        } else {
+          list.remove();
+          badge.remove();
+          document.querySelector('[data-no-gigs]').hidden = false;
+        }
+      })();
+    </script>
+{% endif %}
