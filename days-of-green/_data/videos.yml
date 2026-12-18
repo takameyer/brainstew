@@ -6,3 +6,9 @@
 # - url: "https://www.youtube.com/watch?v=XXXXXXXXXXX"
 #   title: "Basket Case (live)"
 #   poster: "video-1.jpg"     # optional: still image from the img folder
+#
+# With a poster the title is not printed over the picture.
+
+- url: "https://youtu.be/5Mv7a0DelQI"
+  title: "American Idiot (Live-Video)"
+  poster: "video-american-idiot.jpg"
