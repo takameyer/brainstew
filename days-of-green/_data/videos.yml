@@ -7,7 +7,11 @@
 #   title: "Basket Case (live)"
 #   poster: "video-1.jpg"     # optional: still image from the img folder
 #
-# With a poster the title is not printed over the picture.
+# The title is printed in small type above the video.
+
+- url: "https://www.youtube.com/watch?v=axbNu2rvyh8"
+  title: "Holiday (Musikvideo)"
+  poster: "video-holiday.jpg"
 
 - url: "https://youtu.be/5Mv7a0DelQI"
   title: "American Idiot (Musikvideo)"
