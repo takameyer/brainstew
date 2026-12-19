@@ -367,7 +367,7 @@ h2 {
   transform: rotate(6deg);
 }
 .play {
-  width: 64px; height: 64px;
+  width: 104px; height: 104px;
   display: grid; place-items: center;
   background: var(--dog-accent); color: var(--dog-bg);
   border: var(--border);
