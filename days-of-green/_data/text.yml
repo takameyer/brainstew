@@ -37,7 +37,8 @@ songs:
   text: "Ein paar Kostproben. Der Rest passt nicht auf die Seite."
 
 videos:
-  heading: "Musikvideo"
+  # Heading above the videos. Leave it empty for none.
+  heading: ""
   # Label on the corner of each video. Leave it empty for none.
   sticker: ""
   play_label: "Video abspielen"

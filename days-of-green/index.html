@@ -92,9 +92,11 @@ home: true
       </div>
     </section>
 {% if site.data.videos and site.data.videos.size > 0 %}
-    <section id="watch">
+    <section id="watch"{% unless t.videos.heading and t.videos.heading != "" %} aria-label="{{ t.nav.videos | default: 'Video' | escape }}"{% endunless %}>
       <div class="container">
+        {%- if t.videos.heading and t.videos.heading != "" %}
         <h2>{{ t.videos.heading | escape }}</h2>
+        {%- endif %}
         <ul class="video-grid">
           {%- for v in site.data.videos %}
           {%- assign vid = v.url | split: "v=" | last | split: "&" | first | split: "/" | last | split: "?" | first %}
