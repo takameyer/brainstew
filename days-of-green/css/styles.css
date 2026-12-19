@@ -349,6 +349,7 @@ h2 {
   list-style: none; margin: 36px 0 0; padding: 0;
 }
 .video-grid:first-child { margin-top: 0; }
+.video-title { font: 700 15px/1.4 var(--font-text); letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 14px; }
 .video-frame {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -365,9 +366,8 @@ h2 {
   padding: 6px 16px;
   transform: rotate(6deg);
 }
-.video-frame .placeholder { position: absolute; left: 24px; bottom: 20px; right: 24px; }
 .play {
-  width: 104px; height: 104px;
+  width: 64px; height: 64px;
   display: grid; place-items: center;
   background: var(--dog-accent); color: var(--dog-bg);
   border: var(--border);
@@ -385,7 +385,6 @@ h2 {
 }
 .video-frame .poster { object-fit: cover; }
 .video-frame .play { position: relative; }
-.video-frame .placeholder { color: var(--dog-ink); }
 .video-note { color: var(--dog-muted); font-size: 14px; margin-top: 28px; }
 
 /* Booking */

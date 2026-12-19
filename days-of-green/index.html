@@ -101,6 +101,9 @@ home: true
           {%- for v in site.data.videos %}
           {%- assign vid = v.url | split: "v=" | last | split: "&" | first | split: "/" | last | split: "?" | first %}
           <li>
+            {%- if v.title and v.title != "" %}
+            <h3 class="video-title">{{ v.title | escape }}</h3>
+            {%- endif %}
             <div class="video-frame halftone">
               {%- if forloop.first %}
               {%- if t.videos.sticker and t.videos.sticker != "" %}
@@ -111,11 +114,8 @@ home: true
               <img class="poster" src="img/{{ v.poster | uri_escape }}" alt="">
               {%- endif %}
               <a class="play press" href="https://www.youtube.com/watch?v={{ vid | url_encode }}" data-yt="{{ vid | escape }}" data-title="{{ v.title | escape }}" rel="noopener" aria-label="{{ t.videos.play_label | escape }}{% if v.title %}: {{ v.title | escape }}{% endif %}">
-                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
               </a>
-              {%- if v.title and v.poster == nil %}
-              <span class="placeholder">{{ v.title | escape }}</span>
-              {%- endif %}
             </div>
           </li>
           {%- endfor %}
