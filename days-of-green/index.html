@@ -101,7 +101,9 @@ home: true
           <li>
             <div class="video-frame halftone">
               {%- if forloop.first %}
+              {%- if t.videos.sticker and t.videos.sticker != "" %}
               <span class="sticker">{{ t.videos.sticker | escape }}</span>
+              {%- endif %}
               {%- endif %}
               {%- if v.poster %}
               <img class="poster" src="img/{{ v.poster | uri_escape }}" alt="">
