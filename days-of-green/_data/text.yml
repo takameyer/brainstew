@@ -23,7 +23,7 @@ hero:
   badge_label: "Nächster Gig"
 
 gigs:
-  heading: "Hier spielen wir"
+  heading: "Live"
   doors_label: "Einlass"
   tickets_label: "Tickets"
   # Shown while gigs.yml has no upcoming gig.
@@ -32,18 +32,19 @@ gigs:
   empty_button: "Band buchen"
 
 songs:
-  heading_line_1: "Aus dem"
-  heading_line_2: "Set."
+  heading_line_1: "Setlist"
+  heading_line_2: "(Auszug)"
   text: "Ein paar Kostproben. Der Rest passt nicht auf die Seite."
 
 videos:
-  heading: "Erst gucken, dann kommen"
-  sticker: "Musikvideo"
+  heading: "Musikvideo"
+  # Label on the corner of each video. Leave it empty for none.
+  sticker: ""
   play_label: "Video abspielen"
   privacy_note: "Die Videos laden erst nach einem Klick. Dann werden Daten an YouTube übertragen."
 
 booking:
-  heading: "Holt uns auf eure Bühne"
+  heading: "Bucht uns"
   text: "Club, Kneipe, Stadtfest oder der 40. vom Schwager: Sagt uns wann und wo, wir bringen die Verstärker mit."
   button: "Jetzt anfragen"
   # Labels of the booking form
